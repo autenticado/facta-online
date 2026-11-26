@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facta Financeira - Crédito Consciente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Open Sans', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3, h4, .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .bg-facta-blue { background-color: #004a99; }
+        .bg-facta-dark-blue { background-color: #003366; }
+        .bg-facta-orange { background-color: #ff6600; }
+        .text-facta-orange { color: #ff6600; }
+        .text-facta-blue { color: #004a99; }
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(0, 74, 153, 0.9) 30%, rgba(0, 74, 153, 0) 80%), 
+                        url('https://images.pexels.com/photos/7741772/pexels-photo-7741772.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .lead-modal-backdrop { background: rgba(0,30,65,.72); backdrop-filter: blur(4px); }
+        .lead-modal-backdrop[hidden], .lead-step[hidden] { display: none; }
+        .lead-input:focus { outline: none; border-color: #004a99; box-shadow: 0 0 0 3px rgba(0,74,153,.14); }
+    </style>
+</head>
+<body class="bg-white text-slate-700">
+
+    <!-- Header com Logo Corrigido -->
+    <header class="bg-white py-4 sticky top-0 z-50 border-b border-slate-100">
+        <div class="container mx-auto px-4 flex items-center justify-center lg:justify-start">
+            <!-- Logo local para funcionar mesmo sem conexão com a internet -->
+            <img src="logo-facta.png" alt="Facta Financeira S.A." class="h-12 w-auto object-contain">
+        </div>
+    </header>
+
+    <!-- Barra de Aviso -->
+    <div class="bg-white py-2 border-b border-slate-100">
+        <div class="container mx-auto px-4 text-center text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            Fique atento a fraudes e informações falsas. <a href="#" class="text-facta-orange underline">Ver Mais!</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-[600px] flex items-center py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl text-white">
+                <h1 class="text-4xl lg:text-6xl font-extrabold leading-tight mb-6">
+                    Aposentados e Pensionistas do INSS: Traga seu empréstimo para a FACTA!
+                </h1>
+                <p class="text-xl mb-8 opacity-90">
+                    Simule agora sua <span class="font-bold text-white">Portabilidade Facta!</span>
+                </p>
+                <button type="button" class="lead-trigger bg-facta-blue border-2 border-white text-white px-10 py-4 rounded-full font-bold uppercase text-sm hover:bg-white hover:text-facta-blue transition-all shadow-xl">
+                    Simule Agora!
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soluções Section -->
+    <section class="py-20 bg-white" id="simulacao">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-facta-blue mb-4">Escolha a Solução que temos para você!</h2>
+            <p class="text-slate-500 mb-16 max-w-3xl mx-auto">
+                Conheça as modalidades de empréstimo que trazem <span class="text-facta-orange font-semibold">tranquilidade financeira</span> e mais <span class="text-facta-orange font-semibold">alegria</span> à vida de milhares de brasileiros.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Card 1 -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-8 card-shadow text-left flex flex-col">
+                    <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="landmark" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-facta-blue mb-4">Portabilidade</h3>
+                    <ul class="text-sm text-slate-500 space-y-3 mb-8 flex-1">
+                        <li>— Aposentados ou Pensionistas</li>
+                        <li>— Servidores Públicos</li>
+                        <li class="pt-4 flex items-start gap-2 text-slate-700 font-medium">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-facta-orange shrink-0"></i> 
+                            <span>Garanta sua <span class="text-facta-blue font-bold">Portabilidade com a Facta</span></span>
+                        </li>
+                    </ul>
+                    <button type="button" class="lead-trigger w-full bg-facta-orange text-white py-3 rounded-full font-bold text-xs uppercase hover:bg-orange-600 transition-all shadow-md">
+                        Simule Agora!
+                    </button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-8 card-shadow text-left flex flex-col">
+                    <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="wallet" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-facta-blue mb-4">Dinheiro Rápido</h3>
+                    <ul class="text-sm text-slate-500 space-y-3 mb-8 flex-1">
+                        <li>— Para quem tem ou já teve carteira assinada</li>
+                        <li>— Possui saldo parado no FGTS</li>
+                        <li class="pt-4 flex items-start gap-2 text-slate-700 font-medium">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-facta-orange shrink-0"></i> 
+                            <span><span class="text-facta-blue font-bold">Dinheiro rápido</span> via pix</span>
+                        </li>
+                    </ul>
+                    <button type="button" class="lead-trigger w-full bg-facta-orange text-white py-3 rounded-full font-bold text-xs uppercase hover:bg-orange-600 transition-all shadow-md">
+                        Simule Agora!
+                    </button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-8 card-shadow text-left flex flex-col">
+                    <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-facta-blue mb-4">Crédito do Trabalhador</h3>
+                    <ul class="text-sm text-slate-500 space-y-3 mb-8 flex-1">
+                        <li>— Para qualquer um que trabalhe com CLT</li>
+                        <li class="pt-4 flex items-start gap-2 text-slate-700 font-medium">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-facta-orange shrink-0"></i> 
+                            <span><span class="text-facta-blue font-bold">Praticidade</span>, muito melhor que outras modalidades</span>
+                        </li>
+                    </ul>
+                    <button type="button" class="lead-trigger w-full bg-facta-orange text-white py-3 rounded-full font-bold text-xs uppercase hover:bg-orange-600 transition-all shadow-md">
+                        Simule Agora!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona Section -->
+    <section class="bg-facta-blue py-20 text-white overflow-hidden">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center gap-12">
+            <div class="relative w-full lg:w-1/2 flex justify-center">
+                <div class="relative w-72 h-72 lg:w-96 lg:h-96 rounded-full border-8 border-facta-orange overflow-hidden shadow-2xl">
+                    <img src="https://images.pexels.com/photos/15780950/pexels-photo-15780950.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Consultor" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute top-0 right-0 bg-white text-facta-blue p-3 rounded-xl shadow-lg font-bold text-xs animate-bounce">
+                    <i data-lucide="zap" class="inline w-4 h-4 mr-1"></i> Rápido!
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2">
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6 leading-tight">
+                    Veja como é fácil contratar empréstimo com a <span class="text-facta-orange">Facta Financeira</span>
+                </h2>
+                <p class="text-lg mb-10 opacity-80">O seu <span class="font-bold">Felizes para Sempre</span> está aqui!</p>
+                <div class="space-y-6 mb-10">
+                    <div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-sm">
+                        <span class="w-10 h-10 bg-facta-orange rounded-full flex items-center justify-center font-bold shrink-0">1</span>
+                        <p class="font-medium">Informe seus dados</p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-sm">
+                        <span class="w-10 h-10 bg-facta-orange rounded-full flex items-center justify-center font-bold shrink-0">2</span>
+                        <p class="font-medium">Selecione o crédito que se enquadra no seu perfil</p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-sm">
+                        <span class="w-10 h-10 bg-facta-orange rounded-full flex items-center justify-center font-bold shrink-0">3</span>
+                        <p class="font-medium">Receba a aprovação e o dinheiro na conta</p>
+                    </div>
+                </div>
+                <button type="button" class="lead-trigger bg-facta-orange text-white px-12 py-4 rounded-full font-bold uppercase text-sm hover:bg-orange-600 transition-all shadow-xl">
+                    Simule Agora!
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parceiro Perto de Você -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center gap-16">
+            <div class="w-full lg:w-1/2">
+                <h2 class="text-3xl font-bold text-facta-blue mb-6">Sempre tem um parceiro perto de você!</h2>
+                <p class="text-slate-600 leading-relaxed mb-8">
+                    A Facta possui <span class="text-facta-orange font-bold">profissionais capacitados</span> para atender você da melhor forma, buscando sempre entender a sua necessidade para então entregar a solução. A tecnologia Facta oferece a <span class="text-facta-orange font-bold">oferta ideal para o seu perfil</span> com o que há de melhor no mercado de crédito hoje. <span class="font-bold">FAZ UM FACTA</span> você também!
+                </p>
+                <button type="button" class="lead-trigger bg-facta-orange text-white px-8 py-4 rounded-full font-bold uppercase text-sm hover:bg-orange-600 transition-all shadow-lg">
+                    Encontrar a Facta mais próxima
+                </button>
+            </div>
+            <div class="w-full lg:w-1/2 relative">
+                <div class="bg-slate-100 rounded-3xl p-4 shadow-inner border border-slate-200">
+                    <img src="https://images.pexels.com/photos/3866526/pexels-photo-3866526.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Mapa" class="w-full h-80 object-cover rounded-2xl opacity-40 grayscale">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="grid grid-cols-3 gap-8">
+                            <i data-lucide="map-pin" class="text-facta-orange w-8 h-8 animate-bounce"></i>
+                            <i data-lucide="map-pin" class="text-facta-blue w-8 h-8 animate-bounce" style="animation-delay: 0.2s"></i>
+                            <i data-lucide="map-pin" class="text-facta-orange w-8 h-8 animate-bounce" style="animation-delay: 0.4s"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redes Sociais Section -->
+    <section class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="bg-facta-orange rounded-[40px] p-8 lg:p-16 flex flex-col lg:flex-row items-center gap-12 text-white shadow-2xl">
+                <div class="w-full lg:w-1/2 flex justify-center relative">
+                    <img src="https://images.pexels.com/photos/6657685/pexels-photo-6657685.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="App" class="w-64 h-auto rounded-3xl shadow-2xl rotate-[-10deg] border-4 border-white">
+                    <img src="https://images.pexels.com/photos/7625538/pexels-photo-7625538.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="App 2" class="absolute top-10 left-20 w-64 h-auto rounded-3xl shadow-2xl rotate-[10deg] border-4 border-white">
+                </div>
+                <div class="w-full lg:w-1/2 text-center lg:text-left">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-8">Acompanhe a gente nas redes sociais e fique por dentro das novidades!</h2>
+                    <div class="flex flex-col gap-4 max-w-sm mx-auto lg:mx-0">
+                        <a href="#" class="flex items-center justify-center gap-3 bg-white/20 hover:bg-white/30 py-4 rounded-full font-bold transition-all border border-white/30">
+                            <i data-lucide="instagram" class="w-5 h-5"></i> Instagram
+                        </a>
+                        <a href="#" class="flex items-center justify-center gap-3 bg-white/20 hover:bg-white/30 py-4 rounded-full font-bold transition-all border border-white/30">
+                            <i data-lucide="facebook" class="w-5 h-5"></i> Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Feliz Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row-reverse items-center gap-16">
+            <div class="w-full lg:w-1/2">
+                <img src="https://images.pexels.com/photos/13867968/pexels-photo-13867968.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Cliente Feliz" class="w-full h-auto rounded-3xl shadow-xl">
+            </div>
+            <div class="w-full lg:w-1/2">
+                <h2 class="text-3xl lg:text-4xl font-bold text-facta-blue mb-4">
+                    O final feliz que você tanto quer <span class="text-facta-orange">agora</span> está nas suas mãos.
+                </h2>
+                <h3 class="text-2xl font-bold text-facta-orange mb-6">Faz um Facta!</h3>
+                <p class="text-slate-600 leading-relaxed mb-8">
+                    Aqui você é a estrela principal e merece um tratamento diferenciado com <span class="font-bold">as melhores condições e taxas do mercado</span> de forma 100% online. Simule e contrate com uma das mais sérias empresas do país: a Facta.
+                </p>
+                <button type="button" class="lead-trigger bg-facta-orange text-white px-12 py-4 rounded-full font-bold uppercase text-sm hover:bg-orange-600 transition-all shadow-lg">
+                    Simule Agora!
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Banner -->
+    <section class="py-10 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="bg-facta-blue rounded-3xl p-8 lg:p-12 flex flex-col md:flex-row items-center justify-between gap-8 text-white">
+                <div class="flex items-center gap-6">
+                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center">
+                        <i data-lucide="file-text" class="w-8 h-8"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold">Saiba tudo o que acontece no Brasil em relação ao Mercado de Empréstimo</h2>
+                </div>
+                <a href="#" class="lead-trigger bg-white text-facta-blue px-8 py-3 rounded-full font-bold text-sm hover:bg-slate-100 transition-all">
+                    Acesse nosso Blog >
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-3xl font-bold text-facta-orange mb-10 text-center">Perguntas Frequentes</h2>
+            <div class="space-y-2">
+                <div class="faq-item p-5 flex items-center justify-between cursor-pointer">
+                    <span class="font-semibold text-slate-700">O que é o Empréstimo INSS?</span>
+                    <i data-lucide="chevron-up" class="w-5 h-5 text-facta-orange"></i>
+                </div>
+                <div class="faq-item p-5 flex items-center justify-between cursor-pointer">
+                    <span class="font-semibold text-slate-700">Como funciona o Empréstimo INSS?</span>
+                    <i data-lucide="chevron-up" class="w-5 h-5 text-facta-orange"></i>
+                </div>
+                <div class="faq-item p-5 flex items-center justify-between cursor-pointer">
+                    <span class="font-semibold text-slate-700">Quando o Empréstimo está disponível?</span>
+                    <i data-lucide="chevron-up" class="w-5 h-5 text-facta-orange"></i>
+                </div>
+                <div class="faq-item p-5 flex items-center justify-between cursor-pointer">
+                    <span class="font-semibold text-slate-700">Quanto tempo demora para o empréstimo cair na conta?</span>
+                    <i data-lucide="chevron-up" class="w-5 h-5 text-facta-orange"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos Section -->
+    <section class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="w-full lg:w-1/3">
+                    <span class="text-slate-400 uppercase text-xs font-bold tracking-widest">Depoimentos</span>
+                    <h2 class="text-3xl font-bold text-facta-blue mt-2 mb-4">Finais felizes que ajudamos a construir</h2>
+                    <p class="text-slate-500">Veja o que dizem a gente.</p>
+                </div>
+                <div class="w-full lg:w-2/3">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                        <h4 class="font-bold text-facta-blue mb-4">Alexandre Matos</h4>
+                        <p class="text-slate-600 italic mb-6">
+                            "Otimo atendimento, consultores atenciosos e ágeis. Fiz minha solicitação de crédito, tive todas minhas dívidas sanadas e o valor caiu na minha conta antes do prazo informado."
+                        </p>
+                        <div class="flex gap-1 text-facta-orange">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 border-t border-slate-200">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col items-center gap-8">
+                <img src="logo-facta.png" alt="Facta Financeira S.A." class="h-12 w-auto object-contain">
+                <div class="flex flex-wrap justify-center gap-6 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                    <a href="#" class="hover:text-facta-orange transition-colors">Tabela Tarifas</a>
+                    <a href="#" class="hover:text-facta-orange transition-colors">Política de Privacidade</a>
+                    <a href="#" class="hover:text-facta-orange transition-colors">Termos de uso</a>
+                </div>
+                <div class="max-w-4xl text-center text-[10px] text-slate-400 leading-relaxed">
+                    A Facta Financeira S.A utiliza Cookies para auxiliar na sua navegação, melhorar sua experiência como usuário e desenvolver conteúdo direcionado de marketing para você...
+                </div>
+                <p class="text-[10px] text-slate-300">&copy; 2026 Facta Financeira S.A. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pop-up de identificação e atendimento -->
+    <div id="lead-modal" class="lead-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4" hidden>
+        <div class="relative w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="lead-title">
+            <button id="lead-close" type="button" aria-label="Fechar" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-slate-500 hover:bg-slate-100">&times;</button>
+            <img src="logo-facta.png" alt="Facta Financeira S.A." class="mb-6 h-10 w-auto object-contain">
+
+            <form id="cpf-step" class="lead-step" novalidate>
+                <h2 id="lead-title" class="text-2xl font-bold text-facta-blue">Vamos começar</h2>
+                <p class="mt-2 text-sm text-slate-500">Digite seu CPF para continuar.</p>
+                <label for="lead-cpf" class="mt-6 block text-sm font-bold text-slate-700">CPF</label>
+                <input id="lead-cpf" class="lead-input mt-2 w-full rounded-xl border border-slate-300 px-4 py-3" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
+                <p id="cpf-error" class="mt-2 min-h-[20px] text-sm font-semibold text-red-600" role="alert"></p>
+                <button type="submit" class="mt-3 w-full rounded-full bg-facta-orange py-3 font-bold uppercase text-white hover:bg-orange-600">Continuar</button>
+            </form>
+
+            <form id="profile-step" class="lead-step" hidden novalidate>
+                <h2 class="text-2xl font-bold text-facta-blue">Só mais um passo</h2>
+                <p class="mt-2 text-sm text-slate-500">Informe sua data de nascimento para confirmarmos seus dados.</p>
+                <label for="lead-birth" class="mt-6 block text-sm font-bold text-slate-700">Data de nascimento</label>
+                <input id="lead-birth" type="date" class="lead-input mt-2 w-full rounded-xl border border-slate-300 px-4 py-3" required>
+                <p id="profile-error" class="mt-2 min-h-[20px] text-sm font-semibold text-red-600" role="alert"></p>
+                <button id="profile-submit" type="submit" class="mt-3 w-full rounded-full bg-facta-orange py-3 font-bold uppercase text-white hover:bg-orange-600 disabled:cursor-wait disabled:opacity-60">Consultar meus dados</button>
+            </form>
+
+            <div id="success-step" class="lead-step text-center" hidden>
+                <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-600"><i data-lucide="check" class="h-7 w-7"></i></div>
+                <h2 id="lead-greeting" class="text-2xl font-bold text-facta-blue">Olá!</h2>
+                <p class="mt-3 text-slate-600">Clique no botão abaixo para ser atendido.</p>
+                <a href="https://wa.me/5511962965587?text=Olá,%20gostaria%20de%20atendimento" target="_blank" rel="noopener noreferrer" class="mt-6 flex w-full items-center justify-center rounded-full bg-[#25D366] py-3 font-bold text-white hover:bg-[#20ba5a]">Ir para o WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão Voltar ao Topo -->
+    <button onclick="window.scrollTo(0,0)" class="fixed bottom-20 right-6 bg-facta-blue text-white p-3 rounded-full shadow-2xl hover:bg-facta-dark-blue transition-all z-50">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Botão WhatsApp flutuante com ícone incorporado ao HTML -->
+    <a href="https://wa.me/5511962965587?text=Olá,%20gostaria%20de%20atendimento" target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp" title="Falar pelo WhatsApp" class="fixed bottom-6 right-6 bg-[#25D366] text-white rounded-full shadow-2xl hover:bg-[#20ba5a] hover:scale-110 transition-all z-50 flex items-center justify-center w-14 h-14">
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="w-8 h-8 fill-current" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.04 2.67A13.2 13.2 0 0 0 4.67 22.56L2.8 29.4l7-1.84a13.2 13.2 0 1 0 6.24-24.89Zm0 23.99c-2.1 0-4.16-.57-5.95-1.65l-.43-.25-4.15 1.09 1.11-4.05-.28-.44A10.76 10.76 0 1 1 16.04 26.66Zm5.9-8.06c-.32-.16-1.91-.94-2.21-1.05-.29-.11-.51-.16-.72.16-.22.33-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.33-.16-1.37-.5-2.61-1.61a9.77 9.77 0 0 1-1.81-2.25c-.19-.33-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.21-.33.32-.54.11-.22.06-.41-.02-.57-.08-.17-.73-1.76-.99-2.41-.26-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.87.41-.29.32-1.13 1.1-1.13 2.69 0 1.59 1.16 3.12 1.32 3.34.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.48.21 2.03.13.62-.09 1.91-.78 2.18-1.54.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38Z"/>
+        </svg>
+    </a>
+
+    <script>
+        lucide.createIcons();
+
+        const leadModal = document.getElementById('lead-modal');
+        const cpfStep = document.getElementById('cpf-step');
+        const profileStep = document.getElementById('profile-step');
+        const successStep = document.getElementById('success-step');
+        const cpfInput = document.getElementById('lead-cpf');
+        const birthInput = document.getElementById('lead-birth');
+        const profileSubmit = document.getElementById('profile-submit');
+        const cpfError = document.getElementById('cpf-error');
+        const profileError = document.getElementById('profile-error');
+        const PROXY_URL = 'https://script.google.com/macros/s/AKfycbwI7tL-QkmmWqR1YPxhhALBurcrXW08mhRgLQy2cvOk49orX8ybPGu4-DGU_KfXnv0I/exec';
+
+        function showLeadStep(step) {
+            [cpfStep, profileStep, successStep].forEach(item => item.hidden = item !== step);
+        }
+
+        function openLeadModal(event) {
+            if (event) event.preventDefault();
+            leadModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            showLeadStep(cpfStep);
+            cpfError.textContent = '';
+            profileError.textContent = '';
+            setTimeout(() => cpfInput.focus(), 50);
+        }
+
+        function closeLeadModal() {
+            leadModal.hidden = true;
+            document.body.style.overflow = '';
+        }
+
+        function isValidCPF(value) {
+            const cpf = value.replace(/\D/g, '');
+            if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+            for (let digit = 9; digit < 11; digit++) {
+                let sum = 0;
+                for (let index = 0; index < digit; index++) sum += Number(cpf[index]) * (digit + 1 - index);
+                const check = ((sum * 10) % 11) % 10;
+                if (check !== Number(cpf[digit])) return false;
+            }
+            return true;
+        }
+
+        function formatCPF(value) {
+            return value.replace(/\D/g, '').slice(0, 11)
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+        }
+
+        function firstName(value) {
+            const name = String(value || '').trim().split(/\s+/)[0];
+            return name.charAt(0).toLocaleUpperCase('pt-BR') + name.slice(1).toLocaleLowerCase('pt-BR');
+        }
+
+        function dateToBR(value) {
+            const parts = String(value || '').split('-');
+            return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : '';
+        }
+
+        document.querySelectorAll('.lead-trigger').forEach(trigger => trigger.addEventListener('click', openLeadModal));
+        document.getElementById('lead-close').addEventListener('click', closeLeadModal);
+        leadModal.addEventListener('click', event => { if (event.target === leadModal) closeLeadModal(); });
+        document.addEventListener('keydown', event => { if (event.key === 'Escape' && !leadModal.hidden) closeLeadModal(); });
+        cpfInput.addEventListener('input', () => { cpfInput.value = formatCPF(cpfInput.value); cpfError.textContent = ''; });
+
+        cpfStep.addEventListener('submit', event => {
+            event.preventDefault();
+            if (!isValidCPF(cpfInput.value)) {
+                cpfError.textContent = 'Digite um CPF válido para continuar.';
+                cpfInput.focus();
+                return;
+            }
+            showLeadStep(profileStep);
+            setTimeout(() => birthInput.focus(), 50);
+        });
+
+        profileStep.addEventListener('submit', async event => {
+            event.preventDefault();
+            const birthDate = new Date(`${birthInput.value}T12:00:00`);
+            const today = new Date();
+            if (!birthInput.value || Number.isNaN(birthDate.getTime()) || birthDate > today) {
+                profileError.textContent = 'Informe uma data de nascimento válida.';
+                birthInput.focus();
+                return;
+            }
+
+            profileError.textContent = 'Consultando seus dados...';
+            profileError.classList.remove('text-red-600');
+            profileError.classList.add('text-facta-blue');
+            profileSubmit.disabled = true;
+            profileSubmit.textContent = 'Consultando...';
+
+            try {
+                const response = await fetch(PROXY_URL, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+                    body: JSON.stringify({
+                        cpf: cpfInput.value.replace(/\D/g, ''),
+                        dataNascimento: dateToBR(birthInput.value)
+                    })
+                });
+                if (!response.ok) throw new Error(`Falha HTTP ${response.status}`);
+                const result = await response.json();
+                if (!result.sucesso || !result.validado) {
+                    throw new Error(result.mensagem || 'CPF e data de nascimento não conferem com o cadastro.');
+                }
+                const name = firstName(result.nome) || 'Cliente';
+                profileError.textContent = '';
+                document.getElementById('lead-greeting').textContent = `Olá, ${name}!`;
+                showLeadStep(successStep);
+                lucide.createIcons();
+            } catch (error) {
+                console.error(error);
+                profileError.textContent = error.message || 'Não foi possível validar seus dados agora. Tente novamente.';
+            } finally {
+                profileError.classList.remove('text-facta-blue');
+                profileError.classList.add('text-red-600');
+                profileSubmit.disabled = false;
+                profileSubmit.textContent = 'Consultar meus dados';
+            }
+        });
+    </script>
+</body>
+</html>
